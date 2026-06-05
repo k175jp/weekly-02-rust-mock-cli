@@ -4,15 +4,23 @@
     "method": "GET",
     "status": 200,
     "response_type": "static",
+    "queries": { "role": "admin" },
+    "body": { "id": "{{uuid}}", "name": "Admin User", "role": "admin", "secret_code": "{{random_id}}" }
+  },
+  {
+    "path": "/api/v1/users",
+    "method": "GET",
+    "status": 200,
+    "response_type": "static",
     "delay_ms": 1500,
-    "body": { "id": 1, "name": "Alice" }
+    "queries": { "role": "guest" },
+    "body": { "id": "{{uuid}}", "name": "Guest User", "role": "guest" }
   },
   {
     "path": "/api/v1/echo",
     "method": "POST",
     "status": 200,
     "response_type": "echo",
-    "delay_ms": 0,
     "body": null
   }
 ]
