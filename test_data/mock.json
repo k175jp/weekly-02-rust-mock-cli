@@ -1,0 +1,16 @@
+[
+  {
+    "path": "/api/v1/users",
+    "method": "GET",
+    "status": 200,
+    "response_type": "static",
+    "body": { "id": 1, "name": "Alice" }
+  },
+  {
+    "path": "/api/v1/echo",
+    "method": "POST",
+    "status": 200,
+    "response_type": "echo",
+    "body": null
+  }
+]

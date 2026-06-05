@@ -40,6 +40,7 @@ cargo build --release
   {
     "path": "/api/v1/users",
     "method": "GET",
+    "response_type": "static",
     "status": 200,
     "body": { "id": 1, "name": "Alice" }
   }
