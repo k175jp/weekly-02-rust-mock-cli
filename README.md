@@ -42,6 +42,7 @@ cargo build --release
     "method": "GET",
     "response_type": "static",
     "status": 200,
+    "delay_ms": 2000,
     "body": { "id": 1, "name": "Alice" }
   }
 ]

@@ -28,6 +28,7 @@ struct MockRoute {
     method: String,
     status: u16,
     response_type: String, // "static" or "echo"
+    delay_ms: Option<u64>,
     body: Option<serde_json::Value>,
 }
 
@@ -90,14 +91,31 @@ async fn handle_mock(
     let path = req.uri().path().to_string();
     let method = req.method().to_string();
 
+    if method.to_uppercase() == "OPTIONS" {
+        return Response::builder()
+            .status(StatusCode::OK)
+            .header("Access-Control-Allow-Origin", "*")
+            .header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+            .header("Access-Control-Allow-Headers", "*")
+            .body(Body::empty())
+            .unwrap();
+    }
+
     let matched_route = state.routes.iter().find(|r| r.path == path && r.method.to_uppercase() == method.to_uppercase());
 
     match matched_route {
         Some(route) => {
+
+            if let Some(delay) = route.delay_ms {
+                if delay > 0 {
+                    println!("[LOG] ⏳ Delaying response for {}ms...", delay);
+                    tokio::time::sleep(std::time::Duration::from_millis(delay)).await;
+                }
+            }
             let status = StatusCode::from_u16(route.status).unwrap_or(StatusCode::OK);
             println!("[LOG] {} {} -> Matched ({})", method, path, route.response_type);
 
-            if route.response_type == "echo" {
+            let mut response = if route.response_type == "echo" {
                 let body_bytes = axum::body::to_bytes(req.into_body(), usize::MAX).await.unwrap();
 
                 Response::builder()
@@ -116,13 +134,20 @@ async fn handle_mock(
                     .header(header::CONTENT_TYPE, HeaderValue::from_static("application/json"))
                     .body(Body::from(res_body))
                     .unwrap()
-            }
+            };
+
+            response.headers_mut().insert("Access-Control-Allow-Origin", HeaderValue::from_static("*"));
+            response.headers_mut().insert("Access-Control-Allow-Methods", HeaderValue::from_static("GET, POST, PUT, DELETE, OPTIONS"));
+            response.headers_mut().insert("Access-Control-Allow-Headers", HeaderValue::from_static("*"));
+
+            response
         }
         None => {
             println!("[LOG] {} {} -> 404 Not Found", method, path);
             Response::builder()
                 .status(StatusCode::NOT_FOUND)
                 .header(header::CONTENT_TYPE, HeaderValue::from_static("application/json"))
+                .header("Access-Control-Allow-Origin", "*")
                 .body(Body::from(r#"{"error": "Mock route not found"}"#))
                 .unwrap()
         }
