@@ -5,23 +5,22 @@ A lightweight, blazing-fast API Mock Server CLI built with Rust.
 This project was created as part of my weekly development series.
 
 ## Features
-- **Instant Mocking**: Serve mock responses from a single JSON configuration file.
- - **Dynamic Query Routing**: Supports routing differentiation based on query parameters (e.g., `?role=admin` vs `?role=guest`).
- - **Request Echoing**: Supports automated POST/PUT request body echoing (Request body to Response body).
- - **Response Delay Simulation**: Simulates network latency non-blocking-ly using `tokio::time::sleep`.
- - **CORS Enabled**: Automatically handles OPTIONS preflight requests and injects CORS headers (`*`) into all responses.
- - **Dynamic Data Generation**: Supports dynamic response templates using `{{uuid}}` and `{{random_id}}`.
- - **Real-time Logging**: Basic access logs printed instantly in your terminal.
- - **Zero Dependencies (Runtime)**: Compiles to a single binary for effortless distribution.
+ - Instant Mocking
+ - Dynamic Query Routing
+ - Request Echoing
+ - Response Delay Simulation
+ - CORS Enabled
+ - Dynamic Data Generation
+ - Real-time Logging
+ - Zero Dependencies (Runtime)
 
 ## Tech Stack
-- Rust
- - tokio (Asynchronous runtime)
- - axum (Web framework)
- - serde / serde_json (Serialization/Deserialization)
- - clap (Command-line argument parser)
- - url / form_urlencoded (Query parameter parsing)
- - uuid / rand (Dynamic data generation)
+ - Rust
+ - tokio
+ - axum
+ - serde
+ - clap
+ - uuid / rand
 
 ## Getting Started
 ### Prerequisites
@@ -36,7 +35,6 @@ cargo run -- --file test_data/mock.json --port 3000
 ### Build Single Binary
 ```bash
 cargo build --release
-# The single standalone binary will be generated at ./target/release/weekly-02-rust-mock-cli
 ```
 
 ## Configuration Example (mock.json)
@@ -78,5 +76,3 @@ The goal of this project was to practice:
 
 ## Notes
 This is a small experimental project focused on learning and implementation rather than production readiness.
-
-The project serves as a highly practical developer tool for rapid frontend prototyping and API integration testing.
